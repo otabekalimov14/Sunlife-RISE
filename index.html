@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunlife OS – Wealth & Protection</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="sunlife-logo.png"
+            alt="Sunlife style logo"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <div class="brand-name">Sunlife OS</div>
+            <div class="brand-tagline">Investing & insurance, together</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="invest">Invest</button>
+          <button class="nav-item" data-view="insure">Insure</button>
+          <button class="nav-item" data-view="plans">Plans & Tools</button>
+          <button class="nav-item" data-view="quotes">Online Quotes</button>
+          <button class="nav-item" data-view="consultations">
+            Consultations
+          </button>
+          <button class="nav-item" data-view="services">IRL Services</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="profile-pill" data-view="profile">
+            <div class="profile-avatar">OA</div>
+            <div class="profile-meta">
+              <div class="profile-name">Your Sunrise</div>
+              <div class="profile-link">Profile & settings</div>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="view-title">Dashboard</h1>
+            <p id="view-subtitle">
+              Grow your wealth and protect your future in one simple workspace.
+            </p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost" data-view="quotes">
+              Get a quick quote
+            </button>
+            <button class="btn primary" data-view="consultations">
+              Book a consultation
+            </button>
+          </div>
+        </header>
+
+        <section id="view-dashboard" class="view visible">
+          <div class="grid grid-3">
+            <div class="card highlight">
+              <h2>Total picture</h2>
+              <p class="metric-large">$428,500</p>
+              <p class="metric-label">Investments + protection value</p>
+              <div class="metric-row">
+                <span>Investments</span>
+                <span>$275,000</span>
+              </div>
+              <div class="metric-row">
+                <span>Insurance coverage</span>
+                <span>$1,150,000</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Your safety net</h2>
+              <ul class="list">
+                <li>
+                  <span>Life insurance</span>
+                  <span class="pill success">$1,000,000</span>
+                </li>
+                <li>
+                  <span>Disability income</span>
+                  <span class="pill warning">Needs review</span>
+                </li>
+                <li>
+                  <span>Critical illness</span>
+                  <span class="pill neutral">$150,000</span>
+                </li>
+              </ul>
+              <button class="btn inline" data-view="insure">
+                Review my coverage
+              </button>
+            </div>
+
+            <div class="card">
+              <h2>Next best steps</h2>
+              <ol class="tasks">
+                <li>Complete your disability needs analysis (3 min)</li>
+                <li>Set up an automatic monthly investment of $300</li>
+                <li>Book a 30-min check‑in with an advisor</li>
+              </ol>
+              <button class="btn inline" data-view="plans">
+                Open my plan
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Wealth trajectory</h2>
+              <p class="muted">
+                At your current pace, you’re on track to reach
+                <strong>$1.2M</strong> by age 65.
+              </p>
+              <div class="chart-placeholder">Growth chart placeholder</div>
+            </div>
+
+            <div class="card">
+              <h2>Protection scenarios</h2>
+              <p class="muted">
+                Explore what happens to your family if life takes a turn.
+              </p>
+              <div class="scenario-grid">
+                <button class="scenario-card" data-view="insure">
+                  <span>What if I get sick?</span>
+                  <span class="scenario-cta">View impact</span>
+                </button>
+                <button class="scenario-card" data-view="insure">
+                  <span>What if I can’t work?</span>
+                  <span class="scenario-cta">Check coverage</span>
+                </button>
+                <button class="scenario-card" data-view="insure">
+                  <span>What if I die early?</span>
+                  <span class="scenario-cta">See protection</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-invest" class="view">
+          <div class="grid grid-3">
+            <div class="card">
+              <h2>Accounts</h2>
+              <ul class="list">
+                <li>
+                  <span>Retirement</span>
+                  <span>$180,000</span>
+                </li>
+                <li>
+                  <span>Long‑term investing</span>
+                  <span>$65,000</span>
+                </li>
+                <li>
+                  <span>Short‑term goals</span>
+                  <span>$30,000</span>
+                </li>
+              </ul>
+              <button class="btn inline">Add contribution</button>
+            </div>
+
+            <div class="card">
+              <h2>Risk profile</h2>
+              <p class="muted">
+                You’re currently invested in a
+                <strong>Balanced Growth</strong> portfolio.
+              </p>
+              <button class="btn inline">Retake risk questionnaire</button>
+            </div>
+
+            <div class="card">
+              <h2>Goals</h2>
+              <div class="goal">
+                <div class="goal-header">
+                  <span>Retirement at 65</span>
+                  <span>72% on track</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 72%"></div>
+                </div>
+              </div>
+              <div class="goal">
+                <div class="goal-header">
+                  <span>Kids’ education</span>
+                  <span>40% on track</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar warning" style="width: 40%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-insure" class="view">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>My policies</h2>
+              <ul class="policy-list">
+                <li>
+                  <div>
+                    <strong>Sunrise Life Protect</strong>
+                    <div class="muted">Coverage: $1,000,000 • Term 20</div>
+                  </div>
+                  <div class="policy-actions">
+                    <span class="pill success">Active</span>
+                    <button class="btn tiny">Adjust</button>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Income Shield Disability</strong>
+                    <div class="muted">
+                      Benefit: $3,000/month • To age 65
+                    </div>
+                  </div>
+                  <div class="policy-actions">
+                    <span class="pill warning">Gap detected</span>
+                    <button class="btn tiny">Review</button>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Critical Care Plus</strong>
+                    <div class="muted">Coverage: $150,000 • 25 conditions</div>
+                  </div>
+                  <div class="policy-actions">
+                    <span class="pill neutral">Adequate</span>
+                    <button class="btn tiny">View</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2>Coverage needs snapshot</h2>
+              <form id="needs-form" class="form">
+                <label>
+                  Annual income
+                  <input
+                    type="number"
+                    id="income-input"
+                    placeholder="e.g. 85000"
+                  />
+                </label>
+                <label>
+                  Number of dependants
+                  <input
+                    type="number"
+                    id="dependants-input"
+                    placeholder="e.g. 2"
+                  />
+                </label>
+                <label>
+                  Mortgage / debts total
+                  <input
+                    type="number"
+                    id="debts-input"
+                    placeholder="e.g. 320000"
+                  />
+                </label>
+                <button type="submit" class="btn primary full">
+                  Estimate my life insurance need
+                </button>
+              </form>
+              <div id="needs-result" class="needs-result muted">
+                Enter your details to see a quick estimate of how much life
+                insurance you might need.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-plans" class="view">
+          <div class="card">
+            <h2>Your integrated plan</h2>
+            <p class="muted">
+              This high‑level plan blends investing and insurance to keep you
+              on track while protecting the people who rely on you.
+            </p>
+            <ul class="plan-list">
+              <li>
+                <strong>1. Build a 3‑month safety fund</strong>
+                <p class="muted">
+                  Direct $300/month to your short‑term account until you reach
+                  $9,000.
+                </p>
+              </li>
+              <li>
+                <strong>2. Close your disability income gap</strong>
+                <p class="muted">
+                  Increase your monthly disability benefit to cover 70% of your
+                  income after taxes.
+                </p>
+              </li>
+              <li>
+                <strong>3. Stay on track for retirement</strong>
+                <p class="muted">
+                  Maintain at least 12% of gross income in long‑term investing.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="view-quotes" class="view">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Get an online quote</h2>
+              <form id="quote-form" class="form">
+                <label>
+                  What do you want to protect?
+                  <select id="quote-type">
+                    <option value="life">My family if I die</option>
+                    <option value="disability">My income if I can’t work</option>
+                    <option value="critical">
+                      My finances if I get seriously ill
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  Age
+                  <input type="number" id="quote-age" placeholder="e.g. 35" />
+                </label>
+                <label>
+                  Smoker?
+                  <select id="quote-smoker">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </label>
+                <label>
+                  Desired coverage amount
+                  <input
+                    type="number"
+                    id="quote-coverage"
+                    placeholder="e.g. 500000"
+                  />
+                </label>
+                <button type="submit" class="btn primary full">
+                  See estimated price
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Estimated quote</h2>
+              <div id="quote-result" class="muted">
+                Complete the quick form to see an estimated monthly premium
+                range. For a full, underwritten quote, you can book a
+                consultation.
+              </div>
+              <button class="btn inline" data-view="consultations">
+                Talk to an advisor about this quote
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-consultations" class="view">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Book a consultation</h2>
+              <form id="consult-form" class="form">
+                <label>
+                  Topic
+                  <select id="consult-topic">
+                    <option value="plan">Build or review my plan</option>
+                    <option value="invest">Investing questions</option>
+                    <option value="insure">Insurance & coverage</option>
+                    <option value="claims">Claims help</option>
+                  </select>
+                </label>
+                <label>
+                  Meeting type
+                  <select id="consult-type">
+                    <option value="video">Video call</option>
+                    <option value="phone">Phone call</option>
+                    <option value="inperson">In‑person</option>
+                  </select>
+                </label>
+                <label>
+                  Preferred date
+                  <input type="date" id="consult-date" />
+                </label>
+                <label>
+                  Time window
+                  <select id="consult-time">
+                    <option value="morning">Morning</option>
+                    <option value="afternoon">Afternoon</option>
+                    <option value="evening">Evening</option>
+                  </select>
+                </label>
+                <label>
+                  Anything we should know?
+                  <textarea
+                    id="consult-notes"
+                    rows="3"
+                    placeholder="Share context so your advisor can prepare."
+                  ></textarea>
+                </label>
+                <button type="submit" class="btn primary full">
+                  Request a time
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Your advisory team</h2>
+              <ul class="advisor-list">
+                <li>
+                  <div class="advisor-avatar">AL</div>
+                  <div>
+                    <strong>Alex Lee</strong>
+                    <div class="muted">Lead advisor • CFP</div>
+                  </div>
+                  <button class="btn tiny ghost">Message</button>
+                </li>
+                <li>
+                  <div class="advisor-avatar">JS</div>
+                  <div>
+                    <strong>Jordan Singh</strong>
+                    <div class="muted">Insurance specialist</div>
+                  </div>
+                  <button class="btn tiny ghost">Message</button>
+                </li>
+              </ul>
+              <div id="consult-result" class="muted">
+                Submit the form to see a confirmation summary here.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-services" class="view">
+          <div class="card">
+            <h2>In‑person & partner services</h2>
+            <p class="muted">
+              Prefer to talk to someone face to face? Find nearby locations and
+              partner services that come with your protection.
+            </p>
+            <ul class="services-list">
+              <li>
+                <strong>Sunrise Advice Centre – Downtown</strong>
+                <div class="muted">123 Main Street, Suite 400</div>
+              </li>
+              <li>
+                <strong>Wellness clinic partner</strong>
+                <div class="muted">
+                  Preferred rates on counselling and physiotherapy.
+                </div>
+              </li>
+              <li>
+                <strong>Estate & will partner</strong>
+                <div class="muted">
+                  Discounted digital will package with your coverage.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="view-profile" class="view">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Profile</h2>
+              <p class="muted">
+                Keep your details up to date so your plan always reflects your
+                life.
+              </p>
+              <ul class="list">
+                <li>
+                  <span>Name</span>
+                  <span>You</span>
+                </li>
+                <li>
+                  <span>Email</span>
+                  <span>you@example.com</span>
+                </li>
+                <li>
+                  <span>2‑step verification</span>
+                  <span class="pill success">On</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <h2>Documents</h2>
+              <p class="muted">
+                A central vault for policies, statements, and tax slips.
+              </p>
+              <ul class="list">
+                <li>Life policy – Sunrise Life Protect</li>
+                <li>Investment statement – Q4</li>
+                <li>Tax slip – Prior year</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
