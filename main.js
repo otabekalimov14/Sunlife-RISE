@@ -169,4 +169,167 @@ if (consultForm && consultResult) {
     consultResult.textContent = `We’ve received your request for a ${typeLabel} about ${label} on ${date} in the ${timeLabel}. A Sunrise advisor will send you a confirmation and calendar invite shortly.`;
   });
 }
+// Wealth trajectory chart
+function drawGrowthChart() {
+  const container = document.querySelector(".chart-placeholder");
+  if (!container) return;
 
+  // Create canvas with higher DPI for crisp rendering
+  const dpr = window.devicePixelRatio || 1;
+  const canvas = document.createElement("canvas");
+  canvas.width = container.offsetWidth * dpr;
+  canvas.height = 160 * dpr;
+  canvas.style.width = container.offsetWidth + "px";
+  canvas.style.height = "160px";
+  container.innerHTML = "";
+  container.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const width = container.offsetWidth;
+  const height = 160;
+  const padding = { top: 16, bottom: 28, left: 50, right: 20 };
+  const chartWidth = width - padding.left - padding.right;
+  const chartHeight = height - padding.top - padding.bottom;
+
+  // Chart data
+  const currentAge = 35;
+  const targetAge = 65;
+  const currentWealth = 428500;
+  const targetWealth = 1200000;
+
+  // Generate smooth curve data
+  const steps = 100;
+  const points = [];
+  for (let i = 0; i <= steps; i++) {
+    const progress = i / steps;
+    const curve = progress < 0.5
+      ? 2 * progress * progress
+      : -1 + (4 - 2 * progress) * progress; // smooth easing
+    const value = currentWealth + (targetWealth - currentWealth) * curve;
+    points.push({
+      age: currentAge + (targetAge - currentAge) * progress,
+      value: value,
+      x: padding.left + (chartWidth / steps) * i,
+      y: 0 // will calculate below
+    });
+  }
+
+  const minValue = Math.min(...points.map(p => p.value)) * 0.95;
+  const maxValue = Math.max(...points.map(p => p.value)) * 1.02;
+  const valueRange = maxValue - minValue;
+
+  // Calculate Y positions
+  points.forEach(point => {
+    const normalized = (point.value - minValue) / valueRange;
+    point.y = padding.top + chartHeight - (normalized * chartHeight);
+  });
+
+  // Background
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+
+  // Draw subtle grid
+  ctx.strokeStyle = "#f0f1f5";
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) {
+    const y = padding.top + (chartHeight / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(width - padding.right, y);
+    ctx.stroke();
+  }
+
+  // Draw gradient area under curve
+  const gradient = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+  gradient.addColorStop(0, "rgba(16, 185, 129, 0.12)");
+  gradient.addColorStop(0.5, "rgba(16, 185, 129, 0.06)");
+  gradient.addColorStop(1, "rgba(16, 185, 129, 0)");
+
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, padding.top + chartHeight);
+  points.forEach((point, i) => {
+    ctx.lineTo(point.x, point.y);
+  });
+  ctx.lineTo(points[points.length - 1].x, padding.top + chartHeight);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  // Draw chart line with antialiasing
+  ctx.strokeStyle = "#10b981";
+  ctx.lineWidth = 2.8;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) {
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.stroke();
+
+  // Draw start marker
+  const startPoint = points[0];
+  ctx.fillStyle = "rgba(0, 58, 125, 0.06)";
+  ctx.beginPath();
+  ctx.arc(startPoint.x, startPoint.y, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#003a7d";
+  ctx.beginPath();
+  ctx.arc(startPoint.x, startPoint.y, 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Draw end marker
+  const endPoint = points[points.length - 1];
+  ctx.fillStyle = "rgba(16, 185, 129, 0.1)";
+  ctx.beginPath();
+  ctx.arc(endPoint.x, endPoint.y, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#10b981";
+  ctx.beginPath();
+  ctx.arc(endPoint.x, endPoint.y, 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Y-axis labels (left side)
+  ctx.fillStyle = "#7a8193";
+  ctx.font = "11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let i = 0; i <= 4; i++) {
+    const value = minValue + (valueRange / 4) * (4 - i);
+    const label = "$" + Math.round(value / 1000) + "K";
+    const y = padding.top + (chartHeight / 4) * i;
+    ctx.fillText(label, padding.left - 12, y);
+  }
+
+  // X-axis labels (bottom)
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  const labelInterval = Math.ceil(steps / 4);
+  for (let i = 0; i <= steps; i += labelInterval) {
+    if (i < points.length) {
+      const point = points[i];
+      const age = Math.round(point.age);
+      ctx.fillText(age, point.x, padding.top + chartHeight + 10);
+    }
+  }
+
+  // Responsive redraw
+  if (!window.chartResizeTimer) {
+    window.addEventListener("resize", () => {
+      clearTimeout(window.chartResizeTimer);
+      window.chartResizeTimer = setTimeout(drawGrowthChart, 200);
+    });
+  }
+}
+
+// Initialize chart
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", drawGrowthChart);
+} else {
+  drawGrowthChart();
+}
