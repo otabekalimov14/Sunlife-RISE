@@ -10,16 +10,16 @@ type SectionId =
   | "dashboard"
   | "investing"
   | "contributions"
-  | "insurance"
-  | "advisors"
+  | "infrastructure"
+  | "prospr"
   | "qa";
 
 const sections: { id: SectionId; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "investing", label: "Investing" },
   { id: "contributions", label: "Contributions" },
-  { id: "insurance", label: "Insurance" },
-  { id: "advisors", label: "Advisors" },
+  { id: "infrastructure", label: "Infrastructure" },
+  { id: "prospr", label: "Prospr" },
   { id: "qa", label: "Q&A" }
 ];
 
@@ -34,9 +34,9 @@ export const App: React.FC = () => {
         return <Investing />;
       case "contributions":
         return <Contributions />;
-      case "insurance":
+      case "infrastructure":
         return <Infrastructure />;
-      case "advisors":
+      case "prospr":
         return <Advisors />;
       case "qa":
         return <QA />;
@@ -67,6 +67,7 @@ export const App: React.FC = () => {
           {sections.map((section) => (
             <button
               key={section.id}
+              data-section={section.id}
               className={
                 "nav-item" + (current === section.id ? " nav-item--active" : "")
               }
@@ -80,8 +81,8 @@ export const App: React.FC = () => {
           <div className="profile-pill">
             <div className="profile-avatar">JD</div>
             <div className="profile-meta">
-              <span className="profile-name">Jordan · 26</span>
-              <span className="profile-sub">Toronto · started career in 2022</span>
+              <span className="profile-name">Jordan Davis</span>
+              <span className="profile-sub">Toronto, ON · Age 26</span>
             </div>
           </div>
         </div>
@@ -97,10 +98,10 @@ export const App: React.FC = () => {
                 "Invest in a way that fits your timeline, income, and attention span."}
               {current === "contributions" &&
                 "See where every dollar goes and how to make the next one count."}
-              {current === "insurance" &&
-                "Your Sun Life insurance: life, disability, and health protection in one calm overview."}
-              {current === "advisors" &&
-                "Book a short, focused session with a human guide—no sales pitch."}
+              {current === "infrastructure" &&
+                "Your financial stability: income protection, life coverage, and health benefits in one calm overview."}
+              {current === "prospr" &&
+                "On-demand guidance from human advisors—no pressure, just clarity."}
               {current === "qa" &&
                 "Ask the questions you’d usually Google. Get plain‑English answers."}
             </p>
@@ -114,7 +115,7 @@ export const App: React.FC = () => {
             </button>
             <button
               className="btn btn-primary"
-              onClick={() => setCurrent("advisors")}
+              onClick={() => setCurrent("prospr")}
             >
               Book Prospr session
             </button>
